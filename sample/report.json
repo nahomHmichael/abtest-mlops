@@ -1,0 +1,68 @@
+{
+  "method": "fixed-horizon binary endpoint analysis",
+  "alpha": 0.05,
+  "interval": "marginal Newcombe-Wilson score interval",
+  "multiplicity": "Holm adjustment across all declared endpoints",
+  "allocation": {
+    "observed": {
+      "control": 100,
+      "treatment": 100
+    },
+    "planned_treatment_share": 0.5,
+    "srm_p_value": 1.0,
+    "mismatch": false,
+    "srm_alpha": 0.001
+  },
+  "metrics": {
+    "aware": {
+      "control_rate": 0.3,
+      "treatment_rate": 0.5,
+      "difference": 0.2,
+      "ci_low": 0.06422327745160028,
+      "ci_high": 0.32576829087642145,
+      "p_value": 0.003892417122778628,
+      "large_sample_test_supported": true,
+      "observed": {
+        "control": 100,
+        "treatment": 100
+      },
+      "missing": {
+        "control": 0,
+        "treatment": 0
+      },
+      "successes": {
+        "control": 30,
+        "treatment": 50
+      },
+      "holm_p_value": 0.007784834245557256,
+      "statistically_detected": true
+    },
+    "click": {
+      "control_rate": 0.5,
+      "treatment_rate": 0.5,
+      "difference": 0.0,
+      "ci_low": -0.13600275402907416,
+      "ci_high": 0.13600275402907416,
+      "p_value": 1.0,
+      "large_sample_test_supported": true,
+      "observed": {
+        "control": 100,
+        "treatment": 100
+      },
+      "missing": {
+        "control": 0,
+        "treatment": 0
+      },
+      "successes": {
+        "control": 50,
+        "treatment": 50
+      },
+      "holm_p_value": 1.0,
+      "statistically_detected": false
+    }
+  },
+  "diagnostics": {
+    "can_interpret": true,
+    "reasons": []
+  }
+}
