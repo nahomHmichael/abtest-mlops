@@ -2,6 +2,16 @@
 
 This standalone analysis extends the 10 Academy team project credited below. The original notebooks, training scripts and campaign data remain separate. The example uses synthetic assignments and makes no claim about SmartAd's actual impact.
 
+```mermaid
+flowchart LR
+  Assignments --> Validation --> Allocation
+  Validation --> Rates --> Intervals
+  Rates --> Holm
+  Holm --> Report
+  Allocation --> Report
+  Intervals --> Report
+```
+
 ## Reproduce the example
 
 Run from the repository root with Python 3.10 or newer. The analysis uses only the standard library.
