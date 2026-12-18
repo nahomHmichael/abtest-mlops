@@ -27,7 +27,7 @@ class ExperimentTest(unittest.TestCase):
             script = Path(__file__).resolve().parents[1] / "experiment.py"
             result = subprocess.run(
                 [sys.executable, script, source, "--metric", "aware", "--output", source],
-                capture_output=True, text=True,
+                check=False, capture_output=True, text=True,
             )
             self.assertEqual(result.returncode, 2)
             self.assertIn("different files", result.stderr)
