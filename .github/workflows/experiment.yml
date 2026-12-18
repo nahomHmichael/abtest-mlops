@@ -2,9 +2,13 @@ name: Experiment analysis
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,3 +26,10 @@ jobs:
               return json.loads(Path(name).read_text(), parse_float=lambda x: round(float(x), 10))
           assert read("report.json") == read("sample/report.json")
           PY
+      - name: Save verified demo output
+        uses: actions/upload-artifact@v4
+        with:
+          name: abtest-demo
+          path: report.json
+          if-no-files-found: error
+          retention-days: 7
