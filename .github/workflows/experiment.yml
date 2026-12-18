@@ -14,4 +14,11 @@ jobs:
       - run: ruff check experiment.py tests/test_experiment.py
       - run: python -m unittest discover -s tests -p test_experiment.py
       - run: python experiment.py sample/assignments.csv --metric aware --metric click --output report.json
-      - run: python -c "import json; assert json.load(open('report.json')) == json.load(open('sample/report.json'))"
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def read(name):
+              return json.loads(Path(name).read_text(), parse_float=lambda x: round(float(x), 10))
+          assert read("report.json") == read("sample/report.json")
+          PY

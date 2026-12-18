@@ -14,6 +14,25 @@ class ExperimentTest(unittest.TestCase):
         self.assertEqual(wilson(0, 10, 0.05)[0], 0)
         self.assertEqual(risk_difference(0, 10, 0, 10, alpha=0.05)["p_value"], 1)
 
+    def test_input_cannot_be_overwritten(self):
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "assignments.csv"
+            fixture = "unit_id,arm,aware\n1,control,1\n2,treatment,0\n"
+            source.write_text(fixture)
+            script = Path(__file__).resolve().parents[1] / "experiment.py"
+            result = subprocess.run(
+                [sys.executable, script, source, "--metric", "aware", "--output", source],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("different files", result.stderr)
+            self.assertEqual(source.read_text(), fixture)
+
     def test_sample(self):
         import csv
         from pathlib import Path

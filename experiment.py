@@ -156,6 +156,8 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
+        if args.output and args.output.exists() and args.output.samefile(args.input):
+            raise ValueError("Input and output must be different files")
         with args.input.open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
             required = {"unit_id", "arm", *args.metric}
